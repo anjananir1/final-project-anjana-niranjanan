@@ -72,7 +72,7 @@ An internet connection is required to retrieve the original datasets. Some cells
 
 ## AI Usage
 
-I used ChatGPT throughout this project to assist with Python code, debugging, visualization design, notebook formatting, and revisions to written explanations, including the README. Issues encountered during development included notebook formatting and variable execution errors.
+I used ChatGPT throughout this project to assist with some of the Python code, debugging, and notebook formatting. Some of the issues encountered during development included notebook formatting and some execution errors.
 
 My personal experience with wildfires, selection of the study region, and decision to further examine Orange County in October 2020 informed the direction of this project. The numerical findings are based on the analysis of publicly available environmental datasets.
 
