@@ -17,6 +17,17 @@ This project examines wildfire activity and fine particulate matter (PM2.5) conc
 
 How has wildfire activity in Southern California changed between 2015 and 2025, and what is its relationship with regional air quality?
 
+## Project Website & Interactive Dashboard
+
+- [Beyond the Flames — Project Website](https://anjananir1.github.io/final-project-anjana-niranjanan/)
+- [Interactive Wildfire Dashboard](https://anjananir1.github.io/final-project-anjana-niranjanan/#dashboard)
+
+I created a website to present my research findings, interactive
+visualizations, and personal photographs from the October 26, 2020
+wildfires. The dashboard allows users to explore annual wildfire
+acreage and recorded wildfire perimeters across Southern California
+from 2015 to 2025.
+
 ## Methodology
 
 Using historical wildfire perimeters, county boundaries, and daily PM2.5 measurements, I examine both the geographic and temporal patterns of wildfire activity and air quality.
