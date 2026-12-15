@@ -19,11 +19,10 @@ How has wildfire activity in Southern California changed between 2015 and 2025, 
 
 ## Project Website & Interactive Dashboard
 
-[Explore Beyond the Flames](https://anjananir1.github.io/final-project-anjana-niranjanan/)
+- Project Website: [Research Website — Beyond the Flames](https://anjananir1.github.io/final-project-anjana-niranjanan/)
+- Interactive Dashboard: [Interactive Wildfire and Air Quality Dashboard](https://anjananir1.github.io/final-project-anjana-niranjanan/dashboard.html)
 
-The website features my research findings, interactive wildfire
-dashboard, air quality visualizations, and personal photographs
-I took during the October 26, 2020 wildfires.
+The research website presents my methodology, key findings, personal photographs, and conclusions. The interactive dashboard allows users to explore wildfire activity and PM2.5 concentrations, filter by year, compare different years, and download the data.
 ## Methodology
 
 Using historical wildfire perimeters, county boundaries, and daily PM2.5 measurements, I examine both the geographic and temporal patterns of wildfire activity and air quality.
