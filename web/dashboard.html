@@ -1,32 +1,1086 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beyond the Flames | Interactive Dashboard</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f3e9;color:#214d38;font:14px/1.6 Inter,sans-serif;font-weight:500}header{background:#102b21;color:#fff;padding:24px max(5vw,20px)}nav{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}a{color:inherit}nav a{font-size:13px}main{max-width:1250px;margin:auto;padding:32px 24px}h1{font-weight:600;font-size:clamp(32px,5vw,56px);line-height:1.1;margin:22px 0 12px;letter-spacing:-2px}h2{font-weight:600;font-size:21px;margin:0 0 12px}p{margin:8px 0 16px}.eyebrow{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#b86a40}header .eyebrow{color:#dba17d}.muted,small{color:#52685a}header p{color:#dce6d8;max-width:780px}.panel{background:#fffefa;border:1px solid #dce3d5;border-radius:14px;padding:22px;margin-bottom:20px;min-width:0}.controls,.cards,.charts{display:grid;gap:16px}.controls{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end}.cards{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px}.cards .panel{margin:0}.value{font-size:clamp(25px,3vw,36px);font-weight:600;letter-spacing:-1px;line-height:1.3}.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{height:290px;position:relative}label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}select,button{width:100%;font:inherit;border:1px solid #a9b9a7;border-radius:8px;padding:10px;background:#fffefa;color:#214d38}button{background:#214d38;color:white;cursor:pointer;font-weight:600}button:hover{background:#102b21}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px;border-bottom:1px solid #dce3d5}th:first-child,td:first-child{text-align:left}th{font-size:12px}tr.selected{background:#e5ecdf}.scroll{overflow:auto}footer{padding:25px;text-align:center;background:#102b21;color:#e5ecdf}.note{border-left:3px solid #b86a40;padding-left:14px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.charts{grid-template-columns:1fr}main{padding:20px 12px}.panel{padding:16px}.chart{height:250px}}
 
-/* Typography matched to the research website. */
-*{font-family:'Inter',sans-serif}body{font-size:14px;font-weight:500;letter-spacing:.8px;line-height:1.9}h1{font-size:clamp(36px,6vw,72px);font-weight:600;letter-spacing:5px;text-transform:uppercase;line-height:1.3;margin:12px 0 25px}h2{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:2.5px;text-transform:uppercase;line-height:1.5}h3{font-size:16px;font-weight:600;letter-spacing:2px;text-transform:uppercase}p{font-weight:500;letter-spacing:.8px}header p:not(.eyebrow){font-size:clamp(15px,2.5vw,21px);letter-spacing:1.5px;line-height:1.8}nav strong{font-size:15px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase}nav a{font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;text-decoration:none}.value{font-size:clamp(28px,4vw,38px);font-weight:600;letter-spacing:2px}label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}select,button{font-size:12px;font-weight:600;letter-spacing:1px}button{text-transform:uppercase}small,.muted{font-size:11px;letter-spacing:.8px;line-height:1.8}footer{font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase}@media(max-width:600px){h1{font-size:36px;letter-spacing:3px}h2{font-size:23px;letter-spacing:1.8px}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Flames | Interactive Dashboard</title>
 
-/* Match the research website's hero typography and spacing. */
-body{background:#F3F4ED;color:#24382C} .site-nav{background:#102B21;color:#F3F4ED;padding:22px 7%;border-bottom:1px solid #365B43}.site-nav a{color:#C6D5C1}.hero{background-color:#102B21;background-image:linear-gradient(90deg,rgba(10,35,25,.94) 0%,rgba(16,43,33,.78) 45%,rgba(16,43,33,.30) 100%),url('wildfire-hillside.jpg');background-size:cover;background-position:center;color:#F3F4ED;min-height:560px;padding:110px 8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.hero h1{font-family:'Inter',sans-serif;font-size:clamp(36px,6vw,72px);font-weight:600;letter-spacing:5px;text-transform:uppercase;line-height:1.3;margin:0 0 25px}.hero .subtitle{font-size:clamp(15px,2.5vw,21px);font-weight:500;letter-spacing:1.5px;max-width:750px;color:#E2EBDD;line-height:1.8;margin:16px 0}.author{margin-top:30px;font-size:11px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#D0DAC5}.hero-button{display:inline-block;margin-top:20px;padding:13px 24px;background:#DFE7D9;color:#102B21;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-radius:4px}.hero-button:hover{background:white}html{scroll-behavior:smooth}@media(max-width:600px){.hero{padding:65px 24px;min-height:500px}.hero h1{font-size:36px;letter-spacing:3px}.site-nav{padding:15px 20px}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-/* Slightly stronger typography to match the research website visually. */
-.hero h1{font-weight:700}.hero .subtitle{font-weight:600}.hero .author,.hero-button,.site-nav strong,.site-nav a{font-weight:700}h2,h3,.value{font-weight:700}
-</style></head><body><nav class="site-nav"><strong>Beyond the Flames / Dashboard</strong><a href="index.html">← Research website</a></nav><header class="hero"><h1>Beyond the Flames</h1><p class="subtitle">Interactive Wildfire and Air Quality Dashboard, 2015–2025</p><div class="author">Anjana Niranjanan · ESPM 157 · Fall 2026</div><a class="hero-button" href="#explore">Explore the data ↓</a></header><main id="explore">
-<section class="panel"><div class="eyebrow">01 / Filter the data</div><h2>Choose your study period</h2><div class="controls"><div><label for="start">Start year</label><select id="start"></select></div><div><label for="end">End year</label><select id="end"></select></div><div><label for="metric">Wildfire metric</label><select id="metric"><option value="acres">Acreage</option><option value="count">Perimeter count</option></select></div><div><label for="focus">Highlighted year</label><select id="focus"></select></div><button id="reset">Reset filters</button></div></section>
-<div class="cards"><div class="panel"><small id="focusLabel">Selected year</small><div class="value" id="acreVal"></div><small>Acres within recorded perimeters</small></div><div class="panel"><small>Selected year</small><div class="value" id="countVal"></div><small>Recorded wildfire perimeters</small></div><div class="panel"><small>Selected year</small><div class="value" id="pmVal"></div><small>Regional PM2.5 (µg/m³)</small></div><div class="panel"><small>Filtered period</small><div class="value" id="corrVal"></div><small>Pearson r: selected metric vs. PM2.5</small></div></div>
-<div class="charts"><section class="panel"><h2>Annual wildfire activity</h2><div class="chart"><canvas id="fireChart" aria-label="Annual wildfire activity" role="img"></canvas></div><small>Click a bar to highlight that year across the dashboard.</small></section><section class="panel"><h2>Annual regional air quality</h2><div class="chart"><canvas id="airChart" aria-label="Annual regional PM2.5" role="img"></canvas></div><small>Equal-weight average of the five county annual means. Click a point to select its year.</small></section><section class="panel"><h2>Wildfires and PM2.5</h2><div class="chart"><canvas id="scatterChart" aria-label="Wildfire metric versus PM2.5 scatterplot" role="img"></canvas></div><small>Each point represents one year. Correlation does not establish causation.</small></section><section class="panel"><h2>Orange County case study</h2><div class="chart"><canvas id="caseChart" aria-label="Orange County before and during wildfire period" role="img"></canvas></div><small>Fixed comparison: 14 days before and 14 days beginning October 26, 2020. Not affected by annual filters.</small></section></div>
-<section class="panel"><div class="eyebrow">02 / Compare years</div><h2>How did two years differ?</h2><div class="compare"><div><label for="a">Baseline year</label><select id="a"></select></div><div><label for="b">Comparison year</label><select id="b"></select></div></div><div class="scroll"><table><thead><tr><th>Metric</th><th id="ah"></th><th id="bh"></th><th>Change</th></tr></thead><tbody id="comparison"></tbody></table></div><small>Percentage change relative to baseline. Comparison years are independent of the main filter.</small></section>
-<section class="panel"><div class="eyebrow">03 / Data behind the charts</div><h2>Annual results</h2><div class="scroll"><table><thead><tr><th>Year</th><th>Acres</th><th>Perimeters</th><th>PM2.5 (µg/m³)</th></tr></thead><tbody id="rows"></tbody></table></div><button id="download" style="width:auto;margin-top:16px">Download filtered CSV</button></section>
-<section class="panel"><h2>Sources and interpretation</h2><p class="note">These are aggregated results from the project notebook, not live measurements. Acreage represents the annual union of recorded wildfire perimeters clipped to the study region; counts represent recorded perimeters, not necessarily distinct fire incidents. The study includes only eleven years, and weather, emissions and monitoring coverage can affect PM2.5.</p><p><a href="https://services.arcgis.com/V6ZHFr6zdgNZuVG0/ArcGIS/rest/services/California_Fire_Perimeters/FeatureServer/0">CAL FIRE</a> · <a href="https://aqs.epa.gov/aqsweb/airdata/download_files.html">EPA AirData</a> · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">US Census boundaries</a> · <a href="https://github.com/anjananir1/final-project-anjana-niranjanan/blob/main/notebook.ipynb">Analysis notebook</a></p></section></main><footer>Anjana Niranjanan · ESPM 157 · Fall 2026 · <a href="index.html">Back to research website</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<style>
+:root {
+    --forest: #102B21;
+    --green: #214D38;
+    --sage: #52765B;
+    --light-sage: #DFE7D9;
+    --border: #C8D5C1;
+    --ivory: #F3F4ED;
+    --white: #FAFBF7;
+    --orange: #B86A40;
+    --text: #24382C;
+    --muted: #526557;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    line-height: 1.9;
+}
+
+.site-nav {
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 22px 7%;
+    border-bottom: 1px solid #365B43;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.site-nav strong {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.site-nav a {
+    color: #C6D5C1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    color: white;
+}
+
+.hero {
+    background-color: var(--forest);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(10,35,25,.94) 0%,
+            rgba(16,43,33,.78) 45%,
+            rgba(16,43,33,.30) 100%
+        ),
+        url('wildfire-hillside.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--ivory);
+    min-height: 560px;
+    padding: 110px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero h1 {
+    font-size: clamp(36px,6vw,72px);
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin: 0 0 25px;
+}
+
+.page-label {
+    display: inline-block;
+    font-size: 0.32em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #D0DAC5;
+    vertical-align: middle;
+}
+
+.hero .subtitle {
+    font-size: clamp(15px,2.5vw,21px);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    max-width: 750px;
+    color: #E2EBDD;
+    line-height: 1.8;
+    margin: 16px 0;
+}
+
+.author {
+    margin-top: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #D0DAC5;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 24px;
+    background: var(--light-sage);
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 4px;
+}
+
+.hero-button:hover {
+    background: white;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 32px 24px;
+}
+
+h2 {
+    font-size: clamp(22px,3vw,30px);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+p {
+    margin: 8px 0 16px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+}
+
+small, .muted {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    line-height: 1.8;
+}
+
+.panel {
+    background: #FFFEFA;
+    border: 1px solid #DCE3D5;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.controls, .cards, .charts {
+    display: grid;
+    gap: 16px;
+}
+
+.controls {
+    grid-template-columns:
+        repeat(auto-fit,minmax(140px,1fr));
+    align-items: end;
+}
+
+.cards {
+    grid-template-columns:
+        repeat(auto-fit,minmax(180px,1fr));
+    margin-bottom: 20px;
+}
+
+.cards .panel {
+    margin: 0;
+}
+
+.value {
+    font-size: clamp(28px,4vw,38px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.3;
+}
+
+.charts {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.chart {
+    height: 290px;
+    position: relative;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+select, button {
+    width: 100%;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: 1px solid #A9B9A7;
+    border-radius: 8px;
+    padding: 10px;
+    background: #FFFEFA;
+    color: var(--green);
+}
+
+button {
+    background: var(--green);
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: var(--forest);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+th, td {
+    text-align: right;
+    padding: 10px;
+    border-bottom: 1px solid #DCE3D5;
+}
+
+th:first-child, td:first-child {
+    text-align: left;
+}
+
+th {
+    font-size: 12px;
+}
+
+tr.selected {
+    background: #E5ECDF;
+}
+
+.scroll {
+    overflow: auto;
+}
+
+.note {
+    border-left: 3px solid var(--orange);
+    padding-left: 14px;
+}
+
+.compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+a {
+    color: inherit;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: var(--forest);
+    color: #E5ECDF;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+@media(max-width:760px) {
+    .charts {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .chart {
+        height: 250px;
+    }
+}
+
+@media(max-width:600px) {
+    .hero {
+        padding: 65px 24px;
+        min-height: 500px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+
+    .page-label {
+        font-size: 14px;
+        letter-spacing: 1.5px;
+    }
+
+    h2 {
+        font-size: 23px;
+        letter-spacing: 1.8px;
+    }
+
+    .site-nav {
+        padding: 15px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="site-nav">
+    <strong>Beyond the Flames / Dashboard</strong>
+    <a href="index.html">← Research Website</a>
+</nav>
+
+<header class="hero">
+
+    <h1>
+        Beyond the Flames
+        <span class="page-label">| Interactive Dashboard</span>
+    </h1>
+
+    <p class="subtitle">
+        Interactive Wildfire and Air Quality Dashboard, 2015–2025
+    </p>
+
+    <div class="author">
+        Anjana Niranjanan · ESPM 157 · Fall 2026
+    </div>
+
+    <a class="hero-button" href="#explore">
+        Explore the Data ↓
+    </a>
+
+</header>
+
+<main id="explore">
+
+<section class="panel">
+
+    <div class="eyebrow">01 / Filter the Data</div>
+
+    <h2>Choose Your Study Period</h2>
+
+    <div class="controls">
+
+        <div>
+            <label for="start">Start Year</label>
+            <select id="start"></select>
+        </div>
+
+        <div>
+            <label for="end">End Year</label>
+            <select id="end"></select>
+        </div>
+
+        <div>
+            <label for="metric">Wildfire Metric</label>
+            <select id="metric">
+                <option value="acres">Acreage</option>
+                <option value="count">Perimeter Count</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="focus">Highlighted Year</label>
+            <select id="focus"></select>
+        </div>
+
+        <button id="reset">Reset Filters</button>
+
+    </div>
+
+</section>
+
+<div class="cards">
+
+    <div class="panel">
+        <small id="focusLabel">Selected Year</small>
+        <div class="value" id="acreVal"></div>
+        <small>Acres within recorded perimeters</small>
+    </div>
+
+    <div class="panel">
+        <small>Selected Year</small>
+        <div class="value" id="countVal"></div>
+        <small>Recorded wildfire perimeters</small>
+    </div>
+
+    <div class="panel">
+        <small>Selected Year</small>
+        <div class="value" id="pmVal"></div>
+        <small>Regional PM2.5 (µg/m³)</small>
+    </div>
+
+    <div class="panel">
+        <small>Filtered Period</small>
+        <div class="value" id="corrVal"></div>
+        <small>Pearson r: selected metric vs. PM2.5</small>
+    </div>
+
+</div>
+
+<div class="charts">
+
+    <section class="panel">
+
+        <h2>Annual Wildfire Activity</h2>
+
+        <div class="chart">
+            <canvas id="fireChart"
+                aria-label="Annual wildfire activity"
+                role="img"></canvas>
+        </div>
+
+        <small>
+            Click a bar to highlight that year across the dashboard.
+        </small>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Annual Regional Air Quality</h2>
+
+        <div class="chart">
+            <canvas id="airChart"
+                aria-label="Annual regional PM2.5"
+                role="img"></canvas>
+        </div>
+
+        <small>
+            Equal-weight average of the five county annual means.
+            Click a point to select its year.
+        </small>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Wildfires and PM2.5</h2>
+
+        <div class="chart">
+            <canvas id="scatterChart"
+                aria-label="Wildfire metric versus PM2.5 scatterplot"
+                role="img"></canvas>
+        </div>
+
+        <small>
+            Each point represents one year.
+            Correlation does not establish causation.
+        </small>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Orange County Case Study</h2>
+
+        <div class="chart">
+            <canvas id="caseChart"
+                aria-label="Orange County before and during wildfire period"
+                role="img"></canvas>
+        </div>
+
+        <small>
+            Fixed comparison: 14 days before and 14 days
+            beginning October 26, 2020.
+            Not affected by annual filters.
+        </small>
+
+    </section>
+
+</div>
+
+<section class="panel">
+
+    <div class="eyebrow">02 / Compare Years</div>
+
+    <h2>How Did Two Years Differ?</h2>
+
+    <div class="compare">
+
+        <div>
+            <label for="a">Baseline Year</label>
+            <select id="a"></select>
+        </div>
+
+        <div>
+            <label for="b">Comparison Year</label>
+            <select id="b"></select>
+        </div>
+
+    </div>
+
+    <div class="scroll">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th id="ah"></th>
+                    <th id="bh"></th>
+                    <th>Change</th>
+                </tr>
+            </thead>
+
+            <tbody id="comparison"></tbody>
+        </table>
+
+    </div>
+
+    <small>
+        Percentage change relative to baseline.
+        Comparison years are independent of the main filter.
+    </small>
+
+</section>
+
+<section class="panel">
+
+    <div class="eyebrow">03 / Data Behind the Charts</div>
+
+    <h2>Annual Results</h2>
+
+    <div class="scroll">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Year</th>
+                    <th>Acres</th>
+                    <th>Perimeters</th>
+                    <th>PM2.5 (µg/m³)</th>
+                </tr>
+            </thead>
+
+            <tbody id="rows"></tbody>
+        </table>
+
+    </div>
+
+    <button id="download" style="width:auto;margin-top:16px">
+        Download Filtered CSV
+    </button>
+
+</section>
+
+<section class="panel">
+
+    <h2>Sources and Interpretation</h2>
+
+    <p class="note">
+        These are aggregated results from the project notebook,
+        not live measurements. Acreage represents the annual
+        union of recorded wildfire perimeters clipped to the
+        study region; counts represent recorded perimeters,
+        not necessarily distinct fire incidents. The study
+        includes only eleven years, and weather, emissions,
+        and monitoring coverage can affect PM2.5.
+    </p>
+
+    <p>
+        <a href="https://services.arcgis.com/V6ZHFr6zdgNZuVG0/ArcGIS/rest/services/California_Fire_Perimeters/FeatureServer/0">
+            CAL FIRE
+        </a>
+        ·
+        <a href="https://aqs.epa.gov/aqsweb/airdata/download_files.html">
+            EPA AirData
+        </a>
+        ·
+        <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">
+            US Census Boundaries
+        </a>
+        ·
+        <a href="https://github.com/anjananir1/final-project-anjana-niranjanan/blob/main/notebook.ipynb">
+            Analysis Notebook
+        </a>
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    Anjana Niranjanan · ESPM 157 · Fall 2026 ·
+    <a href="index.html">Back to Research Website</a>
+</footer>
+
 <script>
-const data=[[2015,41695.214436,70,10.463195],[2016,105579.232113,69,10.273191],[2017,68456.181431,133,10.994718],[2018,104971.442547,81,11.110395],[2019,21336.766710,58,9.595353],[2020,320930.538631,96,12.338803],[2021,19761.374578,88,11.011398],[2022,49071.189060,64,9.413403],[2023,104023.104814,38,8.971769],[2024,161310.958166,88,10.069040],[2025,76757.492278,77,9.689872]];
-const $=id=>document.getElementById(id), green='#52765b', orange='#b86a40', dark='#214d38';const fmt=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});const years=data.map(r=>r[0]);
-for(const id of ['start','end','focus','a','b']) $(id).innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');
-function defaults(){ $('start').value=2015;$('end').value=2025;$('focus').value=2020;$('metric').value='acres';$('a').value=2017;$('b').value=2020; } defaults();
-const subset=()=>data.filter(r=>r[0]>=+$('start').value&&r[0]<=+$('end').value);const row=y=>data.find(r=>r[0]===+y);const idx=()=> $('metric').value==='acres'?1:2;const metricName=()=>idx()===1?'Acres':'Recorded perimeters';
-function correlation(rows,k){if(rows.length<3)return null;let x=rows.map(r=>r[k]),y=rows.map(r=>r[3]),mx=x.reduce((a,b)=>a+b,0)/x.length,my=y.reduce((a,b)=>a+b,0)/y.length;let dx=x.map(v=>v-mx),dy=y.map(v=>v-my);let den=Math.sqrt(dx.reduce((a,b)=>a+b*b,0)*dy.reduce((a,b)=>a+b*b,0));return den?dx.reduce((a,b,i)=>a+b*dy[i],0)/den:null;}
-let charts={};function selectYear(y){$('focus').value=y;render();}function options(x,y,zero=true){return {responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:x},grid:{display:false}},y:{beginAtZero:zero,title:{display:true,text:y},grid:{color:'#e4e9df'}}}};}
-function chart(id,type,labels,values,x,y,extra={},zero=true){if(!window.Chart)return; if(charts[id])charts[id].destroy();let opts=options(x,y,zero);opts.onClick=(e,els)=>{if(els.length&&id!=='caseChart'){let i=els[0].index;selectYear(type==='scatter'?values[i].year:labels[i]);}};if(type==='scatter')opts.plugins.tooltip={callbacks:{label:c=>`${c.raw.year}: ${fmt(c.raw.x,idx()===1?0:0)}, ${fmt(c.raw.y,2)} µg/m³`}};charts[id]=new Chart($(id),{type,data:{labels,datasets:[{data:values,backgroundColor:green,borderColor:green,borderRadius:4,...extra}]},options:opts});}
-function compare(){let a=row($('a').value),b=row($('b').value);$('ah').textContent=a[0];$('bh').textContent=b[0];$('comparison').innerHTML=['Acres','Perimeters','PM2.5 (µg/m³)'].map((name,i)=>{let k=i+1,d=k===3?2:0,p=(b[k]/a[k]-1)*100;return `<tr><td>${name}</td><td>${fmt(a[k],d)}</td><td>${fmt(b[k],d)}</td><td>${p>0?'+':''}${fmt(p,1)}%</td></tr>`}).join('');}
-function render(){let s=subset(),f=+$('focus').value;if(!s.some(r=>r[0]===f))f=s[s.length-1][0];$('focus').innerHTML=s.map(r=>`<option value="${r[0]}">${r[0]}</option>`).join('');$('focus').value=f;let r=row(f),k=idx(),c=correlation(s,k);$('focusLabel').textContent=`Selected year · ${f}`;$('acreVal').textContent=fmt(r[1]);$('countVal').textContent=fmt(r[2]);$('pmVal').textContent=fmt(r[3],2);$('corrVal').textContent=c===null?'N/A':c.toFixed(3);let labels=s.map(r=>r[0]),colors=labels.map(y=>y===f?orange:green);chart('fireChart','bar',labels,s.map(r=>r[k]),'Year',metricName(),{backgroundColor:colors});chart('airChart','line',labels,s.map(r=>r[3]),'Year','PM2.5 (µg/m³)',{pointBackgroundColor:colors,pointRadius:labels.map(y=>y===f?7:4),tension:0});chart('scatterChart','scatter',[],s.map(r=>({x:r[k],y:r[3],year:r[0]})),metricName(),'PM2.5 (µg/m³)',{backgroundColor:colors,pointRadius:6},false);$('rows').innerHTML=s.map(r=>`<tr class="${r[0]===f?'selected':''}"><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${r[2]}</td><td>${fmt(r[3],2)}</td></tr>`).join('');compare();}
-$('start').onchange=()=>{if(+$('start').value>+$('end').value)$('end').value=$('start').value;render()};$('end').onchange=()=>{if(+$('end').value<+$('start').value)$('start').value=$('end').value;render()};$('metric').onchange=render;$('focus').onchange=render;$('a').onchange=compare;$('b').onchange=compare;$('reset').onclick=()=>{ $('focus').innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');defaults();render()};$('download').onclick=()=>{let csv='year,total_acres,fire_count,mean_pm25\n'+subset().map(r=>r.join(',')).join('\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));let a=document.createElement('a');a.href=url;a.download='wildfire_air_quality.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};function initializeDashboard(){if(window.Chart){Chart.defaults.font.family='Inter, sans-serif';Chart.defaults.font.weight='600';Chart.defaults.font.size=11;Chart.defaults.color=dark;chart('caseChart','bar',['Oct 12–25','Oct 26–Nov 8'],[11.89,21.39],'2020 period','PM2.5 (µg/m³)',{backgroundColor:[green,orange]});}else{document.querySelectorAll('.chart').forEach(el=>el.textContent='Charts require an internet connection. The data table remains available.');}render();}
-if(document.fonts){document.fonts.ready.then(initializeDashboard);}else{initializeDashboard();}
-</script></body></html>
+
+const data = [
+    [2015,41695.214436,70,10.463195],
+    [2016,105579.232113,69,10.273191],
+    [2017,68456.181431,133,10.994718],
+    [2018,104971.442547,81,11.110395],
+    [2019,21336.766710,58,9.595353],
+    [2020,320930.538631,96,12.338803],
+    [2021,19761.374578,88,11.011398],
+    [2022,49071.189060,64,9.413403],
+    [2023,104023.104814,38,8.971769],
+    [2024,161310.958166,88,10.069040],
+    [2025,76757.492278,77,9.689872]
+];
+
+const $ = id => document.getElementById(id);
+
+const green = '#52765B';
+const orange = '#B86A40';
+const dark = '#214D38';
+
+const fmt = (v,d=0) => v.toLocaleString('en-US',{
+    minimumFractionDigits:d,
+    maximumFractionDigits:d
+});
+
+const years = data.map(r => r[0]);
+
+for (const id of ['start','end','focus','a','b']) {
+
+    $(id).innerHTML = years.map(y =>
+        `<option value="${y}">${y}</option>`
+    ).join('');
+
+}
+
+function defaults() {
+
+    $('start').value = 2015;
+    $('end').value = 2025;
+    $('focus').value = 2020;
+    $('metric').value = 'acres';
+    $('a').value = 2017;
+    $('b').value = 2020;
+
+}
+
+defaults();
+
+const subset = () => data.filter(r =>
+    r[0] >= +$('start').value &&
+    r[0] <= +$('end').value
+);
+
+const row = y => data.find(r => r[0] === +y);
+
+const idx = () =>
+    $('metric').value === 'acres' ? 1 : 2;
+
+const metricName = () =>
+    idx() === 1 ? 'Acres' : 'Recorded perimeters';
+
+function correlation(rows,k) {
+
+    if (rows.length < 3) return null;
+
+    let x = rows.map(r => r[k]);
+    let y = rows.map(r => r[3]);
+
+    let mx = x.reduce((a,b) => a+b,0)/x.length;
+    let my = y.reduce((a,b) => a+b,0)/y.length;
+
+    let dx = x.map(v => v-mx);
+    let dy = y.map(v => v-my);
+
+    let den = Math.sqrt(
+        dx.reduce((a,b) => a+b*b,0) *
+        dy.reduce((a,b) => a+b*b,0)
+    );
+
+    return den
+        ? dx.reduce((a,b,i) => a+b*dy[i],0)/den
+        : null;
+
+}
+
+let charts = {};
+
+function selectYear(y) {
+
+    $('focus').value = y;
+    render();
+
+}
+
+function options(x,y,zero=true) {
+
+    return {
+        responsive:true,
+        maintainAspectRatio:false,
+        animation:false,
+
+        plugins:{
+            legend:{
+                display:false
+            }
+        },
+
+        scales:{
+            x:{
+                title:{
+                    display:true,
+                    text:x
+                },
+                grid:{
+                    display:false
+                }
+            },
+
+            y:{
+                beginAtZero:zero,
+                title:{
+                    display:true,
+                    text:y
+                },
+                grid:{
+                    color:'#E4E9DF'
+                }
+            }
+        }
+    };
+
+}
+
+function chart(
+    id,type,labels,values,x,y,extra={},zero=true
+) {
+
+    if (!window.Chart) return;
+
+    if (charts[id]) charts[id].destroy();
+
+    let opts = options(x,y,zero);
+
+    opts.onClick = (e,els) => {
+
+        if (els.length && id !== 'caseChart') {
+
+            let i = els[0].index;
+
+            selectYear(
+                type === 'scatter'
+                    ? values[i].year
+                    : labels[i]
+            );
+
+        }
+
+    };
+
+    if (type === 'scatter') {
+
+        opts.plugins.tooltip = {
+            callbacks:{
+                label:c =>
+                    `${c.raw.year}: ${fmt(c.raw.x)}, ${fmt(c.raw.y,2)} µg/m³`
+            }
+        };
+
+    }
+
+    charts[id] = new Chart($(id),{
+
+        type,
+
+        data:{
+            labels,
+            datasets:[{
+                data:values,
+                backgroundColor:green,
+                borderColor:green,
+                borderRadius:4,
+                ...extra
+            }]
+        },
+
+        options:opts
+
+    });
+
+}
+
+function compare() {
+
+    let a = row($('a').value);
+    let b = row($('b').value);
+
+    $('ah').textContent = a[0];
+    $('bh').textContent = b[0];
+
+    $('comparison').innerHTML = [
+        'Acres',
+        'Perimeters',
+        'PM2.5 (µg/m³)'
+    ].map((name,i) => {
+
+        let k = i+1;
+        let d = k === 3 ? 2 : 0;
+        let p = (b[k]/a[k]-1)*100;
+
+        return `
+            <tr>
+                <td>${name}</td>
+                <td>${fmt(a[k],d)}</td>
+                <td>${fmt(b[k],d)}</td>
+                <td>${p>0?'+':''}${fmt(p,1)}%</td>
+            </tr>
+        `;
+
+    }).join('');
+
+}
+
+function render() {
+
+    let s = subset();
+    let f = +$('focus').value;
+
+    if (!s.some(r => r[0] === f)) {
+
+        f = s[s.length-1][0];
+
+    }
+
+    $('focus').innerHTML = s.map(r =>
+        `<option value="${r[0]}">${r[0]}</option>`
+    ).join('');
+
+    $('focus').value = f;
+
+    let r = row(f);
+    let k = idx();
+    let c = correlation(s,k);
+
+    $('focusLabel').textContent = `Selected year · ${f}`;
+    $('acreVal').textContent = fmt(r[1]);
+    $('countVal').textContent = fmt(r[2]);
+    $('pmVal').textContent = fmt(r[3],2);
+
+    $('corrVal').textContent =
+        c === null ? 'N/A' : c.toFixed(3);
+
+    let labels = s.map(r => r[0]);
+
+    let colors = labels.map(y =>
+        y === f ? orange : green
+    );
+
+    chart(
+        'fireChart',
+        'bar',
+        labels,
+        s.map(r => r[k]),
+        'Year',
+        metricName(),
+        {
+            backgroundColor:colors
+        }
+    );
+
+    chart(
+        'airChart',
+        'line',
+        labels,
+        s.map(r => r[3]),
+        'Year',
+        'PM2.5 (µg/m³)',
+        {
+            pointBackgroundColor:colors,
+            pointRadius:labels.map(y => y===f?7:4),
+            tension:0
+        }
+    );
+
+    chart(
+        'scatterChart',
+        'scatter',
+        [],
+        s.map(r => ({
+            x:r[k],
+            y:r[3],
+            year:r[0]
+        })),
+        metricName(),
+        'PM2.5 (µg/m³)',
+        {
+            backgroundColor:colors,
+            pointRadius:6
+        },
+        false
+    );
+
+    $('rows').innerHTML = s.map(r => `
+
+        <tr class="${r[0]===f?'selected':''}">
+            <td>${r[0]}</td>
+            <td>${fmt(r[1])}</td>
+            <td>${r[2]}</td>
+            <td>${fmt(r[3],2)}</td>
+        </tr>
+
+    `).join('');
+
+    compare();
+
+}
+
+$('start').onchange = () => {
+
+    if (+$('start').value > +$('end').value) {
+
+        $('end').value = $('start').value;
+
+    }
+
+    render();
+
+};
+
+$('end').onchange = () => {
+
+    if (+$('end').value < +$('start').value) {
+
+        $('start').value = $('end').value;
+
+    }
+
+    render();
+
+};
+
+$('metric').onchange = render;
+$('focus').onchange = render;
+$('a').onchange = compare;
+$('b').onchange = compare;
+
+$('reset').onclick = () => {
+
+    $('focus').innerHTML = years.map(y =>
+        `<option value="${y}">${y}</option>`
+    ).join('');
+
+    defaults();
+    render();
+
+};
+
+$('download').onclick = () => {
+
+    let csv =
+        'year,total_acres,fire_count,mean_pm25\n' +
+        subset().map(r => r.join(',')).join('\n');
+
+    let url = URL.createObjectURL(
+        new Blob([csv],{type:'text/csv'})
+    );
+
+    let a = document.createElement('a');
+
+    a.href = url;
+    a.download = 'wildfire_air_quality.csv';
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+
+};
+
+function initializeDashboard() {
+
+    if (window.Chart) {
+
+        Chart.defaults.font.family = 'Inter, sans-serif';
+        Chart.defaults.font.weight = '600';
+        Chart.defaults.font.size = 11;
+        Chart.defaults.color = dark;
+
+        chart(
+            'caseChart',
+            'bar',
+            ['Oct 12–25','Oct 26–Nov 8'],
+            [11.89,21.39],
+            '2020 period',
+            'PM2.5 (µg/m³)',
+            {
+                backgroundColor:[green,orange]
+            }
+        );
+
+    } else {
+
+        document.querySelectorAll('.chart')
+            .forEach(el => {
+
+                el.textContent =
+                    'Charts require an internet connection. The data table remains available.';
+
+            });
+
+    }
+
+    render();
+
+}
+
+if (document.fonts) {
+
+    document.fonts.ready.then(initializeDashboard);
+
+} else {
+
+    initializeDashboard();
+
+}
+
+</script>
+
+</body>
+</html>
