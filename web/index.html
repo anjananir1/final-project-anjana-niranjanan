@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,14 +37,13 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 110px;
 }
 
 body {
     margin: 0;
     background: var(--ivory);
     color: var(--text);
-    font-family: 'Inter', sans-serif;
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.8px;
@@ -88,28 +88,29 @@ nav a:hover {
 }
 
 header {
-    background: linear-gradient(
-        135deg,
-        #102B21 0%,
-        #173D2B 60%,
-        #365B43 100%
-    );
-    color: var(--ivory);
-    padding: 110px 8%;
-    position: relative;
-    overflow: hidden;
-}
+    background-color: var(--forest);
 
-header::after {
-    content: "";
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 50%;
-    right: -100px;
-    top: -180px;
-    pointer-events: none;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(10, 35, 25, 0.94) 0%,
+            rgba(16, 43, 33, 0.78) 45%,
+            rgba(16, 43, 33, 0.30) 100%
+        ),
+        url("wildfire-hillside.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--ivory);
+    min-height: 560px;
+    padding: 110px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
 }
 
 h1 {
@@ -125,18 +126,18 @@ h1 {
     font-size: clamp(15px, 2.5vw, 21px);
     font-weight: 500;
     letter-spacing: 1.5px;
-    max-width: 800px;
-    color: #D0DAC5;
+    max-width: 750px;
+    color: #E2EBDD;
     line-height: 1.8;
 }
 
 .author {
-    margin-top: 35px;
+    margin-top: 30px;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 2.2px;
     text-transform: uppercase;
-    color: #B9C9B3;
+    color: #D0DAC5;
 }
 
 .hero-button {
@@ -156,6 +157,19 @@ h1 {
 
 .hero-button:hover {
     background: white;
+}
+
+.hero-credit {
+    position: absolute;
+    bottom: 15px;
+    right: 25px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    color: #FFFFFF;
+    background: rgba(16, 43, 33, 0.8);
+    padding: 7px 12px;
+    border-radius: 3px;
 }
 
 main {
@@ -204,9 +218,8 @@ p {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(210px, 1fr)
-    );
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
     gap: 20px;
 }
 
@@ -234,6 +247,65 @@ p {
     letter-spacing: 1.3px;
     text-transform: uppercase;
     line-height: 1.8;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin: 30px 0;
+}
+
+.story-grid > div {
+    min-width: 0;
+}
+
+figure {
+    margin: 0;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.photo-frame {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.photo-frame figcaption {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    line-height: 1.8;
+    padding: 12px 8px 5px;
+}
+
+.feature-photo {
+    margin: 30px 0;
+}
+
+.feature-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+.photo-label {
+    color: var(--sage);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
 }
 
 .panel {
@@ -418,10 +490,23 @@ footer a:hover {
     color: white;
 }
 
+@media (max-width: 800px) {
+
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    header {
+        background-position: 65% center;
+    }
+}
+
 @media (max-width: 600px) {
 
     header {
         padding: 65px 24px;
+        min-height: 500px;
     }
 
     h1 {
@@ -469,6 +554,12 @@ footer a:hover {
         font-size: 16px;
         padding: 18px;
     }
+
+    .hero-credit {
+        right: 12px;
+        bottom: 10px;
+        font-size: 8px;
+    }
 }
 
 </style>
@@ -509,6 +600,10 @@ footer a:hover {
         Explore the Data ↓
     </a>
 
+    <div class="hero-credit">
+        Photograph by Anjana Niranjanan · October 26, 2020
+    </div>
+
 </header>
 
 <main>
@@ -546,20 +641,62 @@ footer a:hover {
 
     <h2>Why This Research Matters</h2>
 
-    <p>
-        In October 2020, my family and I were placed under
-        mandatory evacuation due to wildfires near my hometown
-        of Lake Forest, California. This experience motivated
-        me to further explore the environmental impacts of
-        wildfires beyond the immediate destruction they cause.
-    </p>
+    <div class="story-grid">
 
-    <p>
-        Wildfires can affect communities far beyond their
-        geographic boundaries. Smoke and fine particulate
-        matter can travel through the atmosphere, affecting
-        air quality and human health.
-    </p>
+        <div>
+
+            <p>
+                On October 26, 2020, when I was just
+                15 years old, my family and I were placed
+                under mandatory evacuation due to wildfires
+                near my hometown of Lake Forest, California.
+                I took these photographs that day as I
+                witnessed the fires and smoke near my community.
+            </p>
+
+            <p>
+                At the time, my main concern was the safety
+                of my family and our home. Six years later,
+                I wanted to revisit this experience from an
+                environmental science perspective and better
+                understand the impacts of wildfires beyond
+                the immediate destruction they cause.
+            </p>
+
+            <p>
+                Seeing the amount of smoke surrounding
+                residential neighborhoods made me particularly
+                interested in understanding how wildfires
+                affect air quality in communities, even in
+                areas that are not directly burned.
+            </p>
+
+        </div>
+
+        <figure class="photo-frame">
+
+            <img
+                class="photo"
+                src="wildfire-neighborhood.jpg"
+                alt="Large clouds of wildfire smoke rising behind a residential neighborhood in Orange County."
+                loading="lazy">
+
+            <figcaption>
+
+                <div class="photo-label">
+                    October 26, 2020 | Lake Forest, California
+                </div>
+
+                Wildfire smoke rising behind a residential
+                neighborhood. I took this photograph when
+                I was 15 years old, on the day my family
+                and I were placed under mandatory evacuation.
+
+            </figcaption>
+
+        </figure>
+
+    </div>
 
     <div class="question">
         How has wildfire activity in Southern California
@@ -581,6 +718,8 @@ footer a:hover {
         My analysis focuses on five Southern California counties,
         combining geographic wildfire boundaries with daily
         fine particulate matter (PM2.5) measurements.
+        These counties provide a regional perspective while
+        also allowing me to explore the area where I grew up.
     </p>
 
     <div class="counties">
@@ -604,7 +743,9 @@ footer a:hover {
 
     <p>
         Each of the five counties contributes equally to
-        the regional annual PM2.5 average.
+        the regional annual PM2.5 average. This allows me
+        to compare regional air quality and wildfire activity
+        across the same eleven-year study period.
     </p>
 
 </section>
@@ -632,12 +773,15 @@ footer a:hover {
         </label>
 
         <select id="metric">
+
             <option value="acres">
                 Total Acres
             </option>
+
             <option value="count">
                 Recorded Wildfire Perimeters
             </option>
+
         </select>
 
         <div class="chart-container">
@@ -672,17 +816,23 @@ footer a:hover {
         <div class="stats" style="margin-top:20px">
 
             <div class="stat">
+
                 <strong id="yearAcres">—</strong>
+
                 <div class="stat-label">
                     Total acres
                 </div>
+
             </div>
 
             <div class="stat">
+
                 <strong id="yearCount">—</strong>
+
                 <div class="stat-label">
                     Recorded wildfire perimeters
                 </div>
+
             </div>
 
         </div>
@@ -745,17 +895,23 @@ footer a:hover {
     <div class="stats">
 
         <div class="stat">
+
             <strong>0.689</strong>
+
             <div class="stat-label">
                 Wildfire perimeter count and PM2.5 correlation
             </div>
+
         </div>
 
         <div class="stat">
+
             <strong>0.563</strong>
+
             <div class="stat-label">
                 Wildfire acreage and PM2.5 correlation
             </div>
+
         </div>
 
     </div>
@@ -778,11 +934,49 @@ footer a:hover {
 
     <h2>A Closer Look at Orange County in 2020</h2>
 
+    <h3>A Firsthand Perspective</h3>
+
+    <p>
+        October 26, 2020, is a date that has stayed with me
+        since I was 15 years old. The wildfires were
+        particularly significant to me because of how
+        close they were to my own community. My family
+        and I were among the residents who had to evacuate,
+        and the photographs I took that day have remained
+        a reminder of that experience.
+    </p>
+
+    <figure class="photo-frame feature-photo">
+
+        <img
+            src="wildfire-hillside.jpg"
+            alt="Active wildfire flames burning along a hillside behind buildings and trees in Orange County."
+            loading="lazy">
+
+        <figcaption>
+
+            <div class="photo-label">
+                October 26, 2020 | Orange County, California
+            </div>
+
+            Active flames and smoke visible along a hillside
+            near residential communities. Photograph taken
+            by Anjana Niranjanan at age 15 on October 26, 2020.
+
+        </figcaption>
+
+    </figure>
+
+    <h3>Connecting My Experience to the Data</h3>
+
     <p>
         To connect my personal experience to the environmental
         data, I compared average daily PM2.5 concentrations
         during the fourteen days before October 26, 2020,
         with the fourteen days beginning on that date.
+        I wanted to better understand what was happening
+        to the air quality during the same period in which
+        these photographs were taken.
     </p>
 
     <div class="panel">
@@ -809,24 +1003,33 @@ footer a:hover {
     <div class="stats">
 
         <div class="stat">
+
             <strong>11.89</strong>
+
             <div class="stat-label">
                 µg/m³ before October 26
             </div>
+
         </div>
 
         <div class="stat">
+
             <strong>21.39</strong>
+
             <div class="stat-label">
                 µg/m³ beginning October 26
             </div>
+
         </div>
 
         <div class="stat">
+
             <strong>79.9%</strong>
+
             <div class="stat-label">
                 Increase between periods
             </div>
+
         </div>
 
     </div>
@@ -836,10 +1039,15 @@ footer a:hover {
         <h3>Beyond the Immediate Fire Perimeter</h3>
 
         <p>
-            The increase in PM2.5 concentrations during this
-            period illustrates how the environmental impacts
-            associated with wildfires can extend beyond the
-            areas directly affected by the flames.
+            Looking back at the photographs I took when
+            I was 15 alongside the air quality data gave
+            me a different perspective on what my community
+            experienced. Average PM2.5 concentrations were
+            nearly 80% higher during the second fourteen-day
+            period. Although this comparison does not establish
+            causation, it highlights the importance of
+            considering air quality when evaluating the
+            environmental impacts associated with wildfires.
         </p>
 
     </div>
@@ -901,12 +1109,32 @@ footer a:hover {
     <h3>Personal Reflection</h3>
 
     <p>
-        This project allowed me to revisit an experience that
-        affected my family through a different perspective.
-        Rather than focusing solely on the immediate damage
-        caused by wildfires, I was able to explore how their
-        environmental impacts can extend beyond the areas
-        directly affected by the flames.
+        When I took these photographs on October 26, 2020,
+        I was 15 years old and primarily concerned about
+        whether my family, our home, and our community
+        would be safe. I never imagined that six years
+        later, I would be revisiting those same photographs
+        as part of my environmental data science research
+        at UC Berkeley.
+    </p>
+
+    <p>
+        This project allowed me to look at an experience
+        that affected my family through a different
+        perspective. Rather than focusing solely on the
+        immediate damage caused by wildfires, I was able
+        to explore how their environmental impacts can
+        extend beyond the areas directly affected by
+        the flames.
+    </p>
+
+    <p>
+        Being able to connect my own experience and
+        photographs with publicly available environmental
+        data made this project particularly meaningful
+        to me and reinforced my interest in using data
+        science to better understand environmental issues
+        that directly affect communities.
     </p>
 
 </section>
@@ -945,6 +1173,15 @@ footer a:hover {
         </li>
 
     </ul>
+
+    <h3>Photography</h3>
+
+    <p>
+        All wildfire photographs featured on this website
+        were taken by me, Anjana Niranjanan, at age 15
+        on October 26, 2020, documenting my firsthand
+        experience during the Orange County wildfires.
+    </p>
 
     <a class="repository-link"
        href="https://github.com/anjananir1/final-project-anjana-niranjanan">
@@ -1103,7 +1340,9 @@ function initializeCharts() {
                 );
 
             wildfireChart.options.scales.y.title.text =
-                showAcres ? "TOTAL ACRES" : "RECORDED PERIMETERS";
+                showAcres
+                    ? "TOTAL ACRES"
+                    : "RECORDED PERIMETERS";
 
             wildfireChart.update();
         });
