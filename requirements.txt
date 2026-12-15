@@ -1,21 +1,23 @@
-# Packages used across the course modules. Delete the ones your project does not use.
-# tabular data and plots
+# ESPM 157 Final Project - Fall 2026
+# Anjana Niranjanan
+# Beyond the Flames: Wildfires and Air Quality
+# in Southern California, 2015-2025
+
+# Data cleaning, manipulation, and aggregation
 pandas
-pyarrow
-duckdb
-ibis-framework[duckdb]
-plotnine
-altair
-# spatial data and maps
-geopandas
-leafmap
-maplibre
-pystac-client
-odc-stac
-rioxarray
-exactextract
-# text as data
+
+# Numerical calculations and statistical analysis
+numpy
+
+# Retrieving data from CAL FIRE and EPA AirData
 requests
-pydantic
-langchain-openai
-langchain-core
+
+# Geographic boundaries, spatial intersections,
+# coordinate transformations, and acreage calculations
+geopandas
+
+# Creating graphs and statistical visualizations
+plotnine
+
+# Creating geographic maps and customizing plots
+matplotlib
