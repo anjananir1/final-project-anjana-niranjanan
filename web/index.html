@@ -1,7 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -9,7 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
 
@@ -31,11 +31,12 @@
 
 * {
     box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -43,17 +44,15 @@ body {
     background: var(--ivory);
     color: var(--text);
     font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-button, select, input {
-    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    line-height: 1.9;
 }
 
 nav {
     background: var(--forest);
-    padding: 20px 7%;
+    padding: 22px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -67,17 +66,20 @@ nav {
 
 .brand {
     color: var(--ivory);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
 }
 
 nav a {
     color: #C6D5C1;
     text-decoration: none;
     margin-left: 24px;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
     transition: color 0.2s;
 }
 
@@ -89,11 +91,11 @@ header {
     background: linear-gradient(
         135deg,
         #102B21 0%,
-        #173D2B 55%,
+        #173D2B 60%,
         #365B43 100%
     );
     color: var(--ivory);
-    padding: 110px 8% 100px;
+    padding: 110px 8%;
     position: relative;
     overflow: hidden;
 }
@@ -101,8 +103,8 @@ header {
 header::after {
     content: "";
     position: absolute;
-    width: 450px;
-    height: 450px;
+    width: 500px;
+    height: 500px;
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 50%;
     right: -100px;
@@ -110,46 +112,45 @@ header::after {
     pointer-events: none;
 }
 
-.eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #B9C9B3;
-}
-
 h1 {
-    font-size: clamp(45px, 7vw, 86px);
-    font-weight: 800;
-    letter-spacing: -3px;
-    line-height: 1.1;
-    margin: 25px 0;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin: 0 0 25px;
 }
 
 .subtitle {
-    font-size: clamp(18px, 3vw, 25px);
-    font-weight: 400;
-    max-width: 750px;
+    font-size: clamp(15px, 2.5vw, 21px);
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    max-width: 800px;
     color: #D0DAC5;
-    line-height: 1.6;
+    line-height: 1.8;
 }
 
 .author {
     margin-top: 35px;
-    font-size: 13px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
     color: #B9C9B3;
 }
 
 .hero-button {
     display: inline-block;
     margin-top: 20px;
-    padding: 12px 24px;
+    padding: 13px 24px;
     background: var(--light-sage);
     color: var(--forest);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 600;
-    border-radius: 5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 4px;
     transition: background 0.2s;
 }
 
@@ -170,29 +171,33 @@ section {
 
 h2 {
     color: var(--forest);
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 700;
-    letter-spacing: -1.2px;
-    line-height: 1.25;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    line-height: 1.5;
     margin: 12px 0 24px;
 }
 
 h3 {
     color: var(--green);
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 600;
-    letter-spacing: -0.4px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     margin-top: 30px;
 }
 
 p {
     margin: 16px 0;
+    font-weight: 500;
+    letter-spacing: 0.8px;
 }
 
 .section-number {
     color: var(--sage);
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
     font-size: 11px;
     text-transform: uppercase;
 }
@@ -209,29 +214,32 @@ p {
     background: var(--light-sage);
     border: 1px solid var(--border);
     padding: 28px;
-    border-radius: 8px;
+    border-radius: 5px;
 }
 
 .stat strong {
     display: block;
-    font-size: clamp(30px, 4vw, 40px);
-    font-weight: 700;
-    letter-spacing: -1.5px;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 600;
+    letter-spacing: 2px;
     color: var(--green);
     line-height: 1.3;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .stat-label {
     color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    line-height: 1.8;
 }
 
 .panel {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 6px;
     padding: 28px;
     margin: 28px 0;
     box-shadow: 0 4px 18px rgba(16,43,33,0.035);
@@ -252,17 +260,20 @@ select {
     background: var(--white);
     color: var(--green);
     border: 1px solid var(--border);
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: 500;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
     max-width: 100%;
     margin: 8px 0;
     cursor: pointer;
 }
 
 label {
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
     margin-right: 10px;
 }
 
@@ -277,9 +288,11 @@ label {
     background: var(--light-sage);
     color: var(--green);
     padding: 9px 18px;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: 500;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
 .question {
@@ -288,15 +301,18 @@ label {
     margin: 28px 0;
     background: #E4EBDF;
     color: var(--forest);
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1.7;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.8;
 }
 
 .caption {
     color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    line-height: 1.8;
     margin-top: 20px;
 }
 
@@ -304,7 +320,7 @@ label {
     background: var(--dark-green);
     color: var(--ivory);
     padding: 30px;
-    border-radius: 8px;
+    border-radius: 5px;
     margin: 25px 0;
 }
 
@@ -315,6 +331,7 @@ label {
 
 .insight p {
     margin-bottom: 0;
+    color: #D0DAC5;
 }
 
 .finding-list {
@@ -323,6 +340,8 @@ label {
 
 .finding-list li {
     padding: 7px 0;
+    font-weight: 500;
+    letter-spacing: 0.8px;
 }
 
 .finding-list li::marker {
@@ -350,11 +369,13 @@ a:hover {
     display: inline-block;
     background: var(--green);
     color: white;
-    padding: 12px 22px;
-    border-radius: 5px;
+    padding: 13px 22px;
+    border-radius: 4px;
     text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
     margin-top: 12px;
 }
 
@@ -371,19 +392,26 @@ footer {
 }
 
 footer strong {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
 footer p {
     color: #B9C9B3;
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
 }
 
 footer a {
     color: #D0DAC5;
-    font-size: 13px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
 }
 
 footer a:hover {
@@ -397,7 +425,13 @@ footer a:hover {
     }
 
     h1 {
-        letter-spacing: -2px;
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+
+    h2 {
+        font-size: 23px;
+        letter-spacing: 1.8px;
     }
 
     nav {
@@ -407,7 +441,8 @@ footer a:hover {
     nav a {
         margin-left: 0;
         margin-right: 12px;
-        font-size: 11px;
+        font-size: 10px;
+        letter-spacing: 1px;
     }
 
     main {
@@ -431,7 +466,7 @@ footer a:hover {
     }
 
     .question {
-        font-size: 17px;
+        font-size: 16px;
         padding: 18px;
     }
 }
@@ -458,10 +493,6 @@ footer a:hover {
 </nav>
 
 <header>
-
-    <div class="eyebrow">
-        Environmental Data Science | UC Berkeley
-    </div>
 
     <h1>Beyond the Flames</h1>
 
@@ -966,14 +997,14 @@ const counts = [
 
 const forest = "#214D38";
 const sage = "#52765B";
-const lightSage = "#B9C9B3";
 const orange = "#B86A40";
 const gridColor = "#DFE7D9";
 
 function initializeCharts() {
 
     Chart.defaults.font.family = "Inter, sans-serif";
-    Chart.defaults.font.size = 12;
+    Chart.defaults.font.weight = "600";
+    Chart.defaults.font.size = 11;
     Chart.defaults.color = forest;
 
     const wildfireChart = new Chart(
@@ -993,7 +1024,7 @@ function initializeCharts() {
                     year => year === 2020 ? orange : sage
                 ),
 
-                borderRadius: 4
+                borderRadius: 3
             }]
         },
 
@@ -1031,7 +1062,7 @@ function initializeCharts() {
 
                     title: {
                         display: true,
-                        text: "Total acres"
+                        text: "TOTAL ACRES"
                     },
 
                     grid: {
@@ -1043,7 +1074,7 @@ function initializeCharts() {
 
                     title: {
                         display: true,
-                        text: "Year"
+                        text: "YEAR"
                     },
 
                     grid: {
@@ -1072,7 +1103,7 @@ function initializeCharts() {
                 );
 
             wildfireChart.options.scales.y.title.text =
-                showAcres ? "Total acres" : "Recorded perimeters";
+                showAcres ? "TOTAL ACRES" : "RECORDED PERIMETERS";
 
             wildfireChart.update();
         });
@@ -1085,15 +1116,15 @@ function initializeCharts() {
         data: {
 
             labels: [
-                "Wildfire Perimeter Count",
-                "Total Acres"
+                "WILDFIRE PERIMETER COUNT",
+                "TOTAL ACRES"
             ],
 
             datasets: [{
                 label: "Pearson Correlation",
                 data: [0.689, 0.563],
                 backgroundColor: [forest, sage],
-                borderRadius: 5
+                borderRadius: 3
             }]
         },
 
@@ -1124,7 +1155,7 @@ function initializeCharts() {
 
                     title: {
                         display: true,
-                        text: "Pearson correlation coefficient"
+                        text: "PEARSON CORRELATION COEFFICIENT"
                     },
 
                     grid: {
@@ -1150,15 +1181,15 @@ function initializeCharts() {
         data: {
 
             labels: [
-                "Oct 12–25, 2020",
-                "Oct 26–Nov 8, 2020"
+                "OCT 12–25, 2020",
+                "OCT 26–NOV 8, 2020"
             ],
 
             datasets: [{
                 label: "Average PM2.5",
                 data: [11.89, 21.39],
                 backgroundColor: [sage, orange],
-                borderRadius: 5,
+                borderRadius: 3,
                 maxBarThickness: 150
             }]
         },
