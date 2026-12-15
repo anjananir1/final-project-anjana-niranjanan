@@ -4,243 +4,515 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Beyond the Flames | Anjana Niranjanan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
 
 <style>
+
 :root {
-    --cream: #F5F0E8;
-    --sand: #D9C3A5;
-    --rust: #B54A32;
-    --brown: #49372B;
-    --green: #537A65;
-    --text: #292923;
+    --forest: #102B21;
+    --dark-green: #173D2B;
+    --green: #214D38;
+    --sage: #52765B;
+    --light-sage: #DFE7D9;
+    --border: #C8D5C1;
+    --ivory: #F3F4ED;
+    --white: #FAFBF7;
+    --orange: #B86A40;
+    --text: #24382C;
+    --muted: #526557;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
 body {
     margin: 0;
-    background: var(--cream);
+    background: var(--ivory);
     color: var(--text);
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+button, select, input {
+    font-family: inherit;
 }
 
 nav {
-    background: var(--brown);
-    padding: 18px 6%;
+    background: var(--forest);
+    padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-}
-
-nav a {
-    color: var(--cream);
-    text-decoration: none;
-    margin-left: 18px;
-    font-size: 14px;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #365B43;
 }
 
 .brand {
+    color: var(--ivory);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+nav a {
+    color: #C6D5C1;
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+nav a:hover {
     color: white;
-    font-family: Georgia, serif;
-    font-weight: bold;
-    font-size: 22px;
 }
 
 header {
-    background: linear-gradient(135deg, #49372B, #93452F);
-    color: white;
-    padding: 100px 8%;
+    background: linear-gradient(
+        135deg,
+        #102B21 0%,
+        #173D2B 55%,
+        #365B43 100%
+    );
+    color: var(--ivory);
+    padding: 110px 8% 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    right: -100px;
+    top: -180px;
+    pointer-events: none;
 }
 
 .eyebrow {
     text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 12px;
-    font-weight: bold;
+    letter-spacing: 2.5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #B9C9B3;
 }
 
 h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(48px, 8vw, 90px);
+    font-size: clamp(45px, 7vw, 86px);
+    font-weight: 800;
+    letter-spacing: -3px;
     line-height: 1.1;
-    margin: 24px 0;
+    margin: 25px 0;
 }
 
 .subtitle {
-    font-size: 23px;
-    max-width: 700px;
-    color: #F0DDC6;
+    font-size: clamp(18px, 3vw, 25px);
+    font-weight: 400;
+    max-width: 750px;
+    color: #D0DAC5;
+    line-height: 1.6;
 }
 
 .author {
     margin-top: 35px;
-    font-size: 14px;
+    font-size: 13px;
+    color: #B9C9B3;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: var(--light-sage);
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background 0.2s;
+}
+
+.hero-button:hover {
+    background: white;
 }
 
 main {
-    max-width: 1120px;
+    max-width: 1150px;
     margin: auto;
-    padding: 40px 24px;
+    padding: 45px 25px;
 }
 
 section {
-    padding: 40px 0;
-    border-bottom: 1px solid var(--sand);
+    padding: 55px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 h2 {
-    font-family: Georgia, serif;
-    color: var(--brown);
-    font-size: 34px;
-    line-height: 1.2;
+    color: var(--forest);
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    line-height: 1.25;
+    margin: 12px 0 24px;
 }
 
-h3 { color: var(--brown); }
+h3 {
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    margin-top: 30px;
+}
+
+p {
+    margin: 16px 0;
+}
 
 .section-number {
-    color: var(--rust);
-    font-weight: bold;
+    color: var(--sage);
+    font-weight: 700;
     letter-spacing: 2px;
-    font-size: 12px;
+    font-size: 11px;
+    text-transform: uppercase;
 }
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit, minmax(210px, 1fr)
+    );
     gap: 20px;
 }
 
 .stat {
-    background: #E9DDCB;
+    background: var(--light-sage);
+    border: 1px solid var(--border);
     padding: 28px;
     border-radius: 8px;
 }
 
 .stat strong {
     display: block;
-    font-family: Georgia, serif;
-    font-size: 38px;
-    color: var(--rust);
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: var(--green);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .panel {
-    background: #FFFDF8;
-    border: 1px solid #E1D4C3;
+    background: var(--white);
+    border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 25px;
-    margin: 25px 0;
+    padding: 28px;
+    margin: 28px 0;
+    box-shadow: 0 4px 18px rgba(16,43,33,0.035);
+}
+
+.panel h3 {
+    margin-top: 0;
 }
 
 .chart-container {
     position: relative;
     height: 360px;
+    margin-top: 24px;
 }
 
 select {
-    padding: 12px;
-    background: white;
-    border: 1px solid var(--sand);
+    padding: 11px 15px;
+    background: var(--white);
+    color: var(--green);
+    border: 1px solid var(--border);
     border-radius: 5px;
-    font-size: 15px;
+    font-size: 13px;
+    font-weight: 500;
     max-width: 100%;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 10px;
 }
 
 .counties {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    margin: 25px 0;
 }
 
 .counties span {
-    background: #E9DDCB;
-    padding: 8px 18px;
-    border-radius: 20px;
+    background: var(--light-sage);
+    color: var(--green);
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .question {
-    border-left: 4px solid var(--rust);
-    padding: 20px;
-    background: #EDE1D0;
-    font-family: Georgia, serif;
-    font-size: 23px;
+    border-left: 4px solid var(--green);
+    padding: 25px;
+    margin: 28px 0;
+    background: #E4EBDF;
+    color: var(--forest);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.7;
 }
 
 .caption {
-    color: #655B51;
-    font-size: 13px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 20px;
 }
 
-a { color: #93452F; }
+.insight {
+    background: var(--dark-green);
+    color: var(--ivory);
+    padding: 30px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.insight h3 {
+    color: #D0DAC5;
+    margin-top: 0;
+}
+
+.insight p {
+    margin-bottom: 0;
+}
+
+.finding-list {
+    padding-left: 22px;
+}
+
+.finding-list li {
+    padding: 7px 0;
+}
+
+.finding-list li::marker {
+    color: var(--sage);
+}
+
+.source-list {
+    padding-left: 20px;
+}
+
+.source-list li {
+    margin: 12px 0;
+}
+
+a {
+    color: #326348;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: var(--forest);
+}
+
+.repository-link {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.repository-link:hover {
+    background: var(--forest);
+    color: white;
+}
 
 footer {
-    background: var(--brown);
-    color: var(--cream);
-    padding: 40px 8%;
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 45px 8%;
     text-align: center;
 }
 
-footer a { color: var(--cream); }
+footer strong {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+footer p {
+    color: #B9C9B3;
+    font-size: 12px;
+}
+
+footer a {
+    color: #D0DAC5;
+    font-size: 13px;
+}
+
+footer a:hover {
+    color: white;
+}
 
 @media (max-width: 600px) {
-    header { padding: 65px 24px; }
-    nav a { margin-left: 0; margin-right: 12px; }
-    .panel { padding: 15px; }
-    .chart-container { height: 300px; }
+
+    header {
+        padding: 65px 24px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    nav {
+        padding: 15px 20px;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 12px;
+        font-size: 11px;
+    }
+
+    main {
+        padding: 30px 18px;
+    }
+
+    section {
+        padding: 35px 0;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+
+    .stat {
+        padding: 20px;
+    }
+
+    .question {
+        font-size: 17px;
+        padding: 18px;
+    }
 }
+
 </style>
 </head>
 
 <body>
 
 <nav>
-    <div class="brand">Beyond the Flames</div>
+
+    <div class="brand">
+        Beyond the Flames
+    </div>
+
     <div>
         <a href="#about">About</a>
         <a href="#dashboard">Explore Data</a>
+        <a href="#air-quality">Air Quality</a>
         <a href="#case-study">Case Study</a>
         <a href="#findings">Findings</a>
     </div>
+
 </nav>
 
 <header>
-    <div class="eyebrow">Environmental Data Science | UC Berkeley</div>
+
+    <div class="eyebrow">
+        Environmental Data Science | UC Berkeley
+    </div>
+
     <h1>Beyond the Flames</h1>
+
     <p class="subtitle">
         Wildfires and Air Quality in Southern California,
         2015–2025
     </p>
+
     <p class="author">
         Anjana Niranjanan · ESPM 157 · Fall 2026
     </p>
+
+    <a class="hero-button" href="#dashboard">
+        Explore the Data ↓
+    </a>
+
 </header>
 
 <main>
 
 <div class="stats">
+
     <div class="stat">
         <strong>320,931</strong>
-        Acres within recorded fire perimeters in 2020
+        <div class="stat-label">
+            Acres within recorded fire perimeters in 2020
+        </div>
     </div>
+
     <div class="stat">
         <strong>~80%</strong>
-        Increase in PM2.5 during the Orange County case study
+        <div class="stat-label">
+            Increase in PM2.5 during the Orange County case study
+        </div>
     </div>
+
     <div class="stat">
         <strong>11</strong>
-        Years of environmental data analyzed
+        <div class="stat-label">
+            Years of environmental data analyzed
+        </div>
     </div>
+
 </div>
 
 <section id="about">
-    <div class="section-number">01 / BACKGROUND</div>
+
+    <div class="section-number">
+        01 / Background
+    </div>
+
     <h2>Why This Research Matters</h2>
 
     <p>
@@ -263,10 +535,15 @@ footer a { color: var(--cream); }
         changed between 2015 and 2025, and what is its
         relationship with regional air quality?
     </div>
+
 </section>
 
-<section>
-    <div class="section-number">02 / STUDY REGION</div>
+<section id="study-region">
+
+    <div class="section-number">
+        02 / Study Region
+    </div>
+
     <h2>Exploring Southern California</h2>
 
     <p>
@@ -293,10 +570,20 @@ footer a { color: var(--cream); }
         site, county, and year before calculating regional
         annual averages.
     </p>
+
+    <p>
+        Each of the five counties contributes equally to
+        the regional annual PM2.5 average.
+    </p>
+
 </section>
 
 <section id="dashboard">
-    <div class="section-number">03 / INTERACTIVE DASHBOARD</div>
+
+    <div class="section-number">
+        03 / Interactive Dashboard
+    </div>
+
     <h2>A Decade of Wildfires</h2>
 
     <p>
@@ -306,56 +593,94 @@ footer a { color: var(--cream); }
     </p>
 
     <div class="panel">
-        <label for="metric"><strong>Select a metric:</strong></label>
+
+        <h3>Annual Wildfire Activity</h3>
+
+        <label for="metric">
+            Select a metric:
+        </label>
+
         <select id="metric">
-            <option value="acres">Total Acres</option>
-            <option value="count">Recorded Wildfire Perimeters</option>
+            <option value="acres">
+                Total Acres
+            </option>
+            <option value="count">
+                Recorded Wildfire Perimeters
+            </option>
         </select>
 
         <div class="chart-container">
+
             <canvas id="wildfireChart"
                 role="img"
                 aria-label="Annual wildfire activity from 2015 to 2025">
             </canvas>
+
         </div>
 
         <p class="caption">
             Annual wildfire activity within the five selected
-            Southern California counties. Source: CAL FIRE.
+            Southern California counties. The year with the
+            highest value for the selected metric is highlighted
+            in orange. Source: CAL FIRE.
             Hover over a bar to view its value.
         </p>
+
     </div>
 
     <div class="panel">
+
         <h3>Explore an Individual Year</h3>
 
-        <label for="year">Select year:</label>
+        <label for="year">
+            Select year:
+        </label>
+
         <select id="year"></select>
 
         <div class="stats" style="margin-top:20px">
+
             <div class="stat">
-                <strong id="yearAcres"></strong>
-                Total acres
+                <strong id="yearAcres">—</strong>
+                <div class="stat-label">
+                    Total acres
+                </div>
             </div>
+
             <div class="stat">
-                <strong id="yearCount"></strong>
-                Recorded perimeters
+                <strong id="yearCount">—</strong>
+                <div class="stat-label">
+                    Recorded wildfire perimeters
+                </div>
             </div>
+
         </div>
+
     </div>
 
-    <p>
-        Although 2017 had more recorded wildfire perimeters
-        than 2020, approximately 4.7 times as much land fell
-        within recorded wildfire perimeters in 2020.
-        This demonstrates why wildfire frequency alone does
-        not fully capture the geographic extent of wildfire
-        activity.
-    </p>
+    <div class="insight">
+
+        <h3>Frequency vs. Geographic Extent</h3>
+
+        <p>
+            Although 2017 had more recorded wildfire perimeters
+            than 2020, approximately 4.7 times as much land fell
+            within recorded wildfire perimeters in 2020.
+            This demonstrates why wildfire frequency alone does
+            not fully capture the geographic extent of wildfire
+            activity.
+        </p>
+
+    </div>
+
 </section>
 
-<section>
-    <div class="section-number">04 / AIR QUALITY</div>
+<section id="air-quality">
+
+    <div class="section-number">
+        04 / Air Quality
+    </div>
+
     <h2>Connecting Wildfires and Air Quality</h2>
 
     <p>
@@ -366,11 +691,16 @@ footer a { color: var(--cream); }
     </p>
 
     <div class="panel">
+
+        <h3>Correlation with Annual PM2.5</h3>
+
         <div class="chart-container">
+
             <canvas id="correlationChart"
                 role="img"
                 aria-label="Pearson correlations with annual PM2.5">
             </canvas>
+
         </div>
 
         <p class="caption">
@@ -378,6 +708,25 @@ footer a { color: var(--cream); }
             activity and annual regional PM2.5 concentrations,
             2015–2025. Sources: CAL FIRE and EPA AirData.
         </p>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <strong>0.689</strong>
+            <div class="stat-label">
+                Wildfire perimeter count and PM2.5 correlation
+            </div>
+        </div>
+
+        <div class="stat">
+            <strong>0.563</strong>
+            <div class="stat-label">
+                Wildfire acreage and PM2.5 correlation
+            </div>
+        </div>
+
     </div>
 
     <p>
@@ -387,10 +736,15 @@ footer a { color: var(--cream); }
         is based on only eleven years of data, and unusually
         severe wildfire years may influence the results.
     </p>
+
 </section>
 
 <section id="case-study">
-    <div class="section-number">05 / CASE STUDY</div>
+
+    <div class="section-number">
+        05 / Case Study
+    </div>
+
     <h2>A Closer Look at Orange County in 2020</h2>
 
     <p>
@@ -401,58 +755,98 @@ footer a { color: var(--cream); }
     </p>
 
     <div class="panel">
+
+        <h3>Before and During the Wildfire Period</h3>
+
         <div class="chart-container">
+
             <canvas id="caseChart"
                 role="img"
                 aria-label="Orange County PM2.5 before and after October 26">
             </canvas>
+
         </div>
 
         <p class="caption">
             Average PM2.5 concentrations in Orange County
-            across two fourteen-day periods. Source: EPA AirData.
+            across two fourteen-day periods.
+            Source: EPA AirData.
         </p>
+
     </div>
 
     <div class="stats">
+
         <div class="stat">
             <strong>11.89</strong>
-            µg/m³ before October 26
+            <div class="stat-label">
+                µg/m³ before October 26
+            </div>
         </div>
+
         <div class="stat">
             <strong>21.39</strong>
-            µg/m³ beginning October 26
+            <div class="stat-label">
+                µg/m³ beginning October 26
+            </div>
         </div>
+
         <div class="stat">
             <strong>79.9%</strong>
-            Increase between periods
+            <div class="stat-label">
+                Increase between periods
+            </div>
         </div>
+
     </div>
+
+    <div class="insight">
+
+        <h3>Beyond the Immediate Fire Perimeter</h3>
+
+        <p>
+            The increase in PM2.5 concentrations during this
+            period illustrates how the environmental impacts
+            associated with wildfires can extend beyond the
+            areas directly affected by the flames.
+        </p>
+
+    </div>
+
 </section>
 
 <section id="findings">
-    <div class="section-number">06 / CONCLUSION</div>
+
+    <div class="section-number">
+        06 / Conclusion
+    </div>
+
     <h2>What Can We Learn?</h2>
 
-    <ul>
+    <ul class="finding-list">
+
         <li>
             Wildfire frequency and geographic extent do not
             necessarily follow the same annual patterns.
         </li>
+
         <li>
             2020 experienced the highest recorded wildfire
             acreage and regional annual PM2.5 concentrations
             during the study period.
         </li>
+
         <li>
             Both measures of wildfire activity were positively
             correlated with annual PM2.5 concentrations.
         </li>
+
         <li>
             Orange County experienced substantially higher
             PM2.5 concentrations during the case-study period
             beginning October 26, 2020.
         </li>
+
     </ul>
 
     <h3>Limitations and Future Research</h3>
@@ -483,55 +877,69 @@ footer a { color: var(--cream); }
         environmental impacts can extend beyond the areas
         directly affected by the flames.
     </p>
+
 </section>
 
-<section>
-    <div class="section-number">07 / REFERENCES</div>
+<section id="sources">
+
+    <div class="section-number">
+        07 / References
+    </div>
+
     <h2>Data Sources</h2>
 
-    <ul>
+    <p>
+        This project combines three publicly available
+        environmental and geographic datasets.
+    </p>
+
+    <ul class="source-list">
+
         <li>
             <a href="https://services.arcgis.com/V6ZHFr6zdgNZuVG0/ArcGIS/rest/services/California_Fire_Perimeters/FeatureServer/0">
                 CAL FIRE Historical California Fire Perimeters
             </a>
         </li>
+
         <li>
             <a href="https://aqs.epa.gov/aqsweb/airdata/download_files.html">
                 EPA AirData — Daily PM2.5 Measurements
             </a>
         </li>
+
         <li>
             <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">
                 U.S. Census Bureau — Cartographic Boundary Files
             </a>
         </li>
+
     </ul>
 
-    <p>
-        <a href="https://github.com/anjananir1/final-project-anjana-niranjanan">
-            View the complete project and analysis on GitHub
-        </a>
-    </p>
+    <a class="repository-link"
+       href="https://github.com/anjananir1/final-project-anjana-niranjanan">
+        View Full Project on GitHub ↗
+    </a>
 
-    <p class="caption">
-        ChatGPT assisted with website implementation,
-        visualization design, and written content.
-        The numerical values are drawn from the project
-        notebook's saved analysis outputs.
-    </p>
 </section>
 
 </main>
 
 <footer>
+
     <strong>Beyond the Flames</strong>
-    <p>Anjana Niranjanan | UC Berkeley | ESPM 157 | Fall 2026</p>
+
+    <p>
+        Anjana Niranjanan | UC Berkeley | ESPM 157 | Fall 2026
+    </p>
+
     <a href="https://github.com/anjananir1/final-project-anjana-niranjanan">
         GitHub Repository
     </a>
+
 </footer>
 
 <script>
+
 const years = [
     2015, 2016, 2017, 2018, 2019, 2020,
     2021, 2022, 2023, 2024, 2025
@@ -556,78 +964,263 @@ const counts = [
     88, 64, 38, 88, 77
 ];
 
-const rust = "#B54A32";
-const sand = "#D9C3A5";
-const green = "#537A65";
+const forest = "#214D38";
+const sage = "#52765B";
+const lightSage = "#B9C9B3";
+const orange = "#B86A40";
+const gridColor = "#DFE7D9";
 
-Chart.defaults.font.family = "Arial";
-Chart.defaults.color = "#49372B";
+function initializeCharts() {
 
-const wildfireChart = new Chart(
-    document.getElementById("wildfireChart"), {
-    type: "bar",
-    data: {
-        labels: years,
-        datasets: [{
-            label: "Total Acres",
-            data: acres,
-            backgroundColor: years.map(
-                year => year === 2020 ? rust : sand
-            ),
-            borderRadius: 4
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: { display: false }
+    Chart.defaults.font.family = "Inter, sans-serif";
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = forest;
+
+    const wildfireChart = new Chart(
+        document.getElementById("wildfireChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: years,
+
+            datasets: [{
+                label: "Total Acres",
+                data: acres,
+
+                backgroundColor: years.map(
+                    year => year === 2020 ? orange : sage
+                ),
+
+                borderRadius: 4
+            }]
         },
-        scales: {
-            y: {
-                beginAtZero: true,
-                title: {
-                    display: true,
-                    text: "Total acres"
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    backgroundColor: "#102B21",
+                    padding: 12,
+
+                    callbacks: {
+                        label: function(context) {
+                            return context.dataset.label
+                                + ": "
+                                + Math.round(context.parsed.y)
+                                    .toLocaleString("en-US");
+                        }
+                    }
                 }
             },
-            x: {
-                title: {
-                    display: true,
-                    text: "Year"
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    title: {
+                        display: true,
+                        text: "Total acres"
+                    },
+
+                    grid: {
+                        color: gridColor
+                    }
                 },
-                grid: { display: false }
+
+                x: {
+
+                    title: {
+                        display: true,
+                        text: "Year"
+                    },
+
+                    grid: {
+                        display: false
+                    }
+                }
             }
         }
-    }
-});
-
-document.getElementById("metric")
-    .addEventListener("change", function() {
-        const showAcres = this.value === "acres";
-
-        wildfireChart.data.datasets[0].data =
-            showAcres ? acres : counts;
-
-        wildfireChart.data.datasets[0].label =
-            showAcres ? "Total Acres" : "Recorded Perimeters";
-
-        wildfireChart.options.scales.y.title.text =
-            showAcres ? "Total acres" : "Recorded perimeters";
-
-        wildfireChart.update();
     });
+
+    document.getElementById("metric")
+        .addEventListener("change", function() {
+
+            const showAcres = this.value === "acres";
+
+            wildfireChart.data.datasets[0].data =
+                showAcres ? acres : counts;
+
+            wildfireChart.data.datasets[0].label =
+                showAcres ? "Total Acres" : "Recorded Perimeters";
+
+            wildfireChart.data.datasets[0].backgroundColor =
+                years.map(year =>
+                    year === (showAcres ? 2020 : 2017)
+                        ? orange : sage
+                );
+
+            wildfireChart.options.scales.y.title.text =
+                showAcres ? "Total acres" : "Recorded perimeters";
+
+            wildfireChart.update();
+        });
+
+    new Chart(
+        document.getElementById("correlationChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: [
+                "Wildfire Perimeter Count",
+                "Total Acres"
+            ],
+
+            datasets: [{
+                label: "Pearson Correlation",
+                data: [0.689, 0.563],
+                backgroundColor: [forest, sage],
+                borderRadius: 5
+            }]
+        },
+
+        options: {
+
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    backgroundColor: "#102B21",
+                    padding: 12
+                }
+            },
+
+            scales: {
+
+                x: {
+
+                    min: -1,
+                    max: 1,
+
+                    title: {
+                        display: true,
+                        text: "Pearson correlation coefficient"
+                    },
+
+                    grid: {
+                        color: gridColor
+                    }
+                },
+
+                y: {
+
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(
+        document.getElementById("caseChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: [
+                "Oct 12–25, 2020",
+                "Oct 26–Nov 8, 2020"
+            ],
+
+            datasets: [{
+                label: "Average PM2.5",
+                data: [11.89, 21.39],
+                backgroundColor: [sage, orange],
+                borderRadius: 5,
+                maxBarThickness: 150
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    backgroundColor: "#102B21",
+                    padding: 12
+                }
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    title: {
+                        display: true,
+                        text: "PM2.5 (µg/m³)"
+                    },
+
+                    grid: {
+                        color: gridColor
+                    }
+                },
+
+                x: {
+
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+}
 
 const yearSelect = document.getElementById("year");
 
 years.forEach(year => {
+
     const option = document.createElement("option");
+
     option.value = year;
     option.textContent = year;
+
     yearSelect.appendChild(option);
 });
 
 function updateYear() {
+
     const index = years.indexOf(Number(yearSelect.value));
 
     document.getElementById("yearAcres").textContent =
@@ -638,74 +1231,28 @@ function updateYear() {
 }
 
 yearSelect.value = "2020";
+
 yearSelect.addEventListener("change", updateYear);
+
 updateYear();
 
-new Chart(document.getElementById("correlationChart"), {
-    type: "bar",
-    data: {
-        labels: ["Wildfire Count", "Total Acres"],
-        datasets: [{
-            label: "Pearson Correlation",
-            data: [0.689, 0.563],
-            backgroundColor: [rust, green],
-            borderRadius: 5
-        }]
-    },
-    options: {
-        indexAxis: "y",
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: { display: false }
-        },
-        scales: {
-            x: {
-                min: -1,
-                max: 1,
-                title: {
-                    display: true,
-                    text: "Pearson correlation coefficient"
-                }
-            }
-        }
-    }
-});
+if (typeof Chart !== "undefined") {
 
-new Chart(document.getElementById("caseChart"), {
-    type: "bar",
-    data: {
-        labels: [
-            "Oct 12–25, 2020",
-            "Oct 26–Nov 8, 2020"
-        ],
-        datasets: [{
-            label: "Average PM2.5",
-            data: [11.89, 21.39],
-            backgroundColor: [sand, rust],
-            borderRadius: 5
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: { display: false }
-        },
-        scales: {
-            y: {
-                beginAtZero: true,
-                title: {
-                    display: true,
-                    text: "PM2.5 (µg/m³)"
-                }
-            },
-            x: {
-                grid: { display: false }
-            }
-        }
+    if (document.fonts) {
+        document.fonts.ready.then(initializeCharts);
+    } else {
+        initializeCharts();
     }
-});
+
+} else {
+
+    document.querySelectorAll(".chart-container")
+        .forEach(container => {
+            container.textContent =
+                "Chart unavailable. Please refresh the page.";
+        });
+}
+
 </script>
 
 </body>
