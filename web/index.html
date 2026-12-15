@@ -1,18 +1,712 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Final project</title>
-  </head>
-  <body>
-    <h1>Final project</h1>
-    <p>
-      Everything in this <code>web/</code> folder is published to this site on
-      every push to <code>main</code>. Replace this page with your own
-      <code>index.html</code>, such as a write-up of your results, a map
-      exported with <code>leafmap</code>, or a page linking to your dashboard.
-      Files the page loads, such as GeoJSON or images, go alongside it.
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Flames | Anjana Niranjanan</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<style>
+:root {
+    --cream: #F5F0E8;
+    --sand: #D9C3A5;
+    --rust: #B54A32;
+    --brown: #49372B;
+    --green: #537A65;
+    --text: #292923;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+nav {
+    background: var(--brown);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: var(--cream);
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+.brand {
+    color: white;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+header {
+    background: linear-gradient(135deg, #49372B, #93452F);
+    color: white;
+    padding: 100px 8%;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 8vw, 90px);
+    line-height: 1.1;
+    margin: 24px 0;
+}
+
+.subtitle {
+    font-size: 23px;
+    max-width: 700px;
+    color: #F0DDC6;
+}
+
+.author {
+    margin-top: 35px;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 40px 24px;
+}
+
+section {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--sand);
+}
+
+h2 {
+    font-family: Georgia, serif;
+    color: var(--brown);
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+h3 { color: var(--brown); }
+
+.section-number {
+    color: var(--rust);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.stat {
+    background: #E9DDCB;
+    padding: 28px;
+    border-radius: 8px;
+}
+
+.stat strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: var(--rust);
+}
+
+.panel {
+    background: #FFFDF8;
+    border: 1px solid #E1D4C3;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.chart-container {
+    position: relative;
+    height: 360px;
+}
+
+select {
+    padding: 12px;
+    background: white;
+    border: 1px solid var(--sand);
+    border-radius: 5px;
+    font-size: 15px;
+    max-width: 100%;
+}
+
+.counties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.counties span {
+    background: #E9DDCB;
+    padding: 8px 18px;
+    border-radius: 20px;
+}
+
+.question {
+    border-left: 4px solid var(--rust);
+    padding: 20px;
+    background: #EDE1D0;
+    font-family: Georgia, serif;
+    font-size: 23px;
+}
+
+.caption {
+    color: #655B51;
+    font-size: 13px;
+}
+
+a { color: #93452F; }
+
+footer {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 40px 8%;
+    text-align: center;
+}
+
+footer a { color: var(--cream); }
+
+@media (max-width: 600px) {
+    header { padding: 65px 24px; }
+    nav a { margin-left: 0; margin-right: 12px; }
+    .panel { padding: 15px; }
+    .chart-container { height: 300px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">Beyond the Flames</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#dashboard">Explore Data</a>
+        <a href="#case-study">Case Study</a>
+        <a href="#findings">Findings</a>
+    </div>
+</nav>
+
+<header>
+    <div class="eyebrow">Environmental Data Science | UC Berkeley</div>
+    <h1>Beyond the Flames</h1>
+    <p class="subtitle">
+        Wildfires and Air Quality in Southern California,
+        2015–2025
     </p>
-  </body>
+    <p class="author">
+        Anjana Niranjanan · ESPM 157 · Fall 2026
+    </p>
+</header>
+
+<main>
+
+<div class="stats">
+    <div class="stat">
+        <strong>320,931</strong>
+        Acres within recorded fire perimeters in 2020
+    </div>
+    <div class="stat">
+        <strong>~80%</strong>
+        Increase in PM2.5 during the Orange County case study
+    </div>
+    <div class="stat">
+        <strong>11</strong>
+        Years of environmental data analyzed
+    </div>
+</div>
+
+<section id="about">
+    <div class="section-number">01 / BACKGROUND</div>
+    <h2>Why This Research Matters</h2>
+
+    <p>
+        In October 2020, my family and I were placed under
+        mandatory evacuation due to wildfires near my hometown
+        of Lake Forest, California. This experience motivated
+        me to further explore the environmental impacts of
+        wildfires beyond the immediate destruction they cause.
+    </p>
+
+    <p>
+        Wildfires can affect communities far beyond their
+        geographic boundaries. Smoke and fine particulate
+        matter can travel through the atmosphere, affecting
+        air quality and human health.
+    </p>
+
+    <div class="question">
+        How has wildfire activity in Southern California
+        changed between 2015 and 2025, and what is its
+        relationship with regional air quality?
+    </div>
+</section>
+
+<section>
+    <div class="section-number">02 / STUDY REGION</div>
+    <h2>Exploring Southern California</h2>
+
+    <p>
+        My analysis focuses on five Southern California counties,
+        combining geographic wildfire boundaries with daily
+        fine particulate matter (PM2.5) measurements.
+    </p>
+
+    <div class="counties">
+        <span>Los Angeles</span>
+        <span>Orange</span>
+        <span>Riverside</span>
+        <span>San Bernardino</span>
+        <span>San Diego</span>
+    </div>
+
+    <h3>How I Analyzed the Data</h3>
+
+    <p>
+        I use spatial intersections to identify wildfire
+        perimeters within the study region and dissolve
+        overlapping annual boundaries to calculate acreage.
+        Air quality measurements are aggregated by monitoring
+        site, county, and year before calculating regional
+        annual averages.
+    </p>
+</section>
+
+<section id="dashboard">
+    <div class="section-number">03 / INTERACTIVE DASHBOARD</div>
+    <h2>A Decade of Wildfires</h2>
+
+    <p>
+        Explore how wildfire activity changed across the
+        eleven-year study period. Use the dropdown menu
+        to compare acreage and recorded wildfire perimeters.
+    </p>
+
+    <div class="panel">
+        <label for="metric"><strong>Select a metric:</strong></label>
+        <select id="metric">
+            <option value="acres">Total Acres</option>
+            <option value="count">Recorded Wildfire Perimeters</option>
+        </select>
+
+        <div class="chart-container">
+            <canvas id="wildfireChart"
+                role="img"
+                aria-label="Annual wildfire activity from 2015 to 2025">
+            </canvas>
+        </div>
+
+        <p class="caption">
+            Annual wildfire activity within the five selected
+            Southern California counties. Source: CAL FIRE.
+            Hover over a bar to view its value.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h3>Explore an Individual Year</h3>
+
+        <label for="year">Select year:</label>
+        <select id="year"></select>
+
+        <div class="stats" style="margin-top:20px">
+            <div class="stat">
+                <strong id="yearAcres"></strong>
+                Total acres
+            </div>
+            <div class="stat">
+                <strong id="yearCount"></strong>
+                Recorded perimeters
+            </div>
+        </div>
+    </div>
+
+    <p>
+        Although 2017 had more recorded wildfire perimeters
+        than 2020, approximately 4.7 times as much land fell
+        within recorded wildfire perimeters in 2020.
+        This demonstrates why wildfire frequency alone does
+        not fully capture the geographic extent of wildfire
+        activity.
+    </p>
+</section>
+
+<section>
+    <div class="section-number">04 / AIR QUALITY</div>
+    <h2>Connecting Wildfires and Air Quality</h2>
+
+    <p>
+        Regional annual PM2.5 concentrations were highest in
+        2020, reaching approximately 12.34 µg/m³.
+        Both wildfire perimeter counts and acreage showed
+        positive correlations with annual PM2.5 concentrations.
+    </p>
+
+    <div class="panel">
+        <div class="chart-container">
+            <canvas id="correlationChart"
+                role="img"
+                aria-label="Pearson correlations with annual PM2.5">
+            </canvas>
+        </div>
+
+        <p class="caption">
+            Pearson correlation coefficients between wildfire
+            activity and annual regional PM2.5 concentrations,
+            2015–2025. Sources: CAL FIRE and EPA AirData.
+        </p>
+    </div>
+
+    <p>
+        Something that surprised me was that recorded wildfire
+        perimeter counts had a stronger correlation with
+        PM2.5 than total acreage. However, this comparison
+        is based on only eleven years of data, and unusually
+        severe wildfire years may influence the results.
+    </p>
+</section>
+
+<section id="case-study">
+    <div class="section-number">05 / CASE STUDY</div>
+    <h2>A Closer Look at Orange County in 2020</h2>
+
+    <p>
+        To connect my personal experience to the environmental
+        data, I compared average daily PM2.5 concentrations
+        during the fourteen days before October 26, 2020,
+        with the fourteen days beginning on that date.
+    </p>
+
+    <div class="panel">
+        <div class="chart-container">
+            <canvas id="caseChart"
+                role="img"
+                aria-label="Orange County PM2.5 before and after October 26">
+            </canvas>
+        </div>
+
+        <p class="caption">
+            Average PM2.5 concentrations in Orange County
+            across two fourteen-day periods. Source: EPA AirData.
+        </p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong>11.89</strong>
+            µg/m³ before October 26
+        </div>
+        <div class="stat">
+            <strong>21.39</strong>
+            µg/m³ beginning October 26
+        </div>
+        <div class="stat">
+            <strong>79.9%</strong>
+            Increase between periods
+        </div>
+    </div>
+</section>
+
+<section id="findings">
+    <div class="section-number">06 / CONCLUSION</div>
+    <h2>What Can We Learn?</h2>
+
+    <ul>
+        <li>
+            Wildfire frequency and geographic extent do not
+            necessarily follow the same annual patterns.
+        </li>
+        <li>
+            2020 experienced the highest recorded wildfire
+            acreage and regional annual PM2.5 concentrations
+            during the study period.
+        </li>
+        <li>
+            Both measures of wildfire activity were positively
+            correlated with annual PM2.5 concentrations.
+        </li>
+        <li>
+            Orange County experienced substantially higher
+            PM2.5 concentrations during the case-study period
+            beginning October 26, 2020.
+        </li>
+    </ul>
+
+    <h3>Limitations and Future Research</h3>
+
+    <p>
+        These findings demonstrate associations rather than
+        causation. Weather conditions, wind direction, other
+        emission sources, monitoring coverage, and equal
+        county weighting may influence the results.
+        The eleven-year study period also limits the strength
+        of the statistical conclusions.
+    </p>
+
+    <p>
+        Future research could incorporate wind patterns,
+        meteorological data, and more localized air quality
+        measurements to better understand how wildfire smoke
+        travels between communities.
+    </p>
+
+    <h3>Personal Reflection</h3>
+
+    <p>
+        This project allowed me to revisit an experience that
+        affected my family through a different perspective.
+        Rather than focusing solely on the immediate damage
+        caused by wildfires, I was able to explore how their
+        environmental impacts can extend beyond the areas
+        directly affected by the flames.
+    </p>
+</section>
+
+<section>
+    <div class="section-number">07 / REFERENCES</div>
+    <h2>Data Sources</h2>
+
+    <ul>
+        <li>
+            <a href="https://services.arcgis.com/V6ZHFr6zdgNZuVG0/ArcGIS/rest/services/California_Fire_Perimeters/FeatureServer/0">
+                CAL FIRE Historical California Fire Perimeters
+            </a>
+        </li>
+        <li>
+            <a href="https://aqs.epa.gov/aqsweb/airdata/download_files.html">
+                EPA AirData — Daily PM2.5 Measurements
+            </a>
+        </li>
+        <li>
+            <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">
+                U.S. Census Bureau — Cartographic Boundary Files
+            </a>
+        </li>
+    </ul>
+
+    <p>
+        <a href="https://github.com/anjananir1/final-project-anjana-niranjanan">
+            View the complete project and analysis on GitHub
+        </a>
+    </p>
+
+    <p class="caption">
+        ChatGPT assisted with website implementation,
+        visualization design, and written content.
+        The numerical values are drawn from the project
+        notebook's saved analysis outputs.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <strong>Beyond the Flames</strong>
+    <p>Anjana Niranjanan | UC Berkeley | ESPM 157 | Fall 2026</p>
+    <a href="https://github.com/anjananir1/final-project-anjana-niranjanan">
+        GitHub Repository
+    </a>
+</footer>
+
+<script>
+const years = [
+    2015, 2016, 2017, 2018, 2019, 2020,
+    2021, 2022, 2023, 2024, 2025
+];
+
+const acres = [
+    41695.214436,
+    105579.232113,
+    68456.181431,
+    104971.442547,
+    21336.766710,
+    320930.538631,
+    19761.374578,
+    49071.189060,
+    104023.104814,
+    161310.958166,
+    76757.492278
+];
+
+const counts = [
+    70, 69, 133, 81, 58, 96,
+    88, 64, 38, 88, 77
+];
+
+const rust = "#B54A32";
+const sand = "#D9C3A5";
+const green = "#537A65";
+
+Chart.defaults.font.family = "Arial";
+Chart.defaults.color = "#49372B";
+
+const wildfireChart = new Chart(
+    document.getElementById("wildfireChart"), {
+    type: "bar",
+    data: {
+        labels: years,
+        datasets: [{
+            label: "Total Acres",
+            data: acres,
+            backgroundColor: years.map(
+                year => year === 2020 ? rust : sand
+            ),
+            borderRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: "Total acres"
+                }
+            },
+            x: {
+                title: {
+                    display: true,
+                    text: "Year"
+                },
+                grid: { display: false }
+            }
+        }
+    }
+});
+
+document.getElementById("metric")
+    .addEventListener("change", function() {
+        const showAcres = this.value === "acres";
+
+        wildfireChart.data.datasets[0].data =
+            showAcres ? acres : counts;
+
+        wildfireChart.data.datasets[0].label =
+            showAcres ? "Total Acres" : "Recorded Perimeters";
+
+        wildfireChart.options.scales.y.title.text =
+            showAcres ? "Total acres" : "Recorded perimeters";
+
+        wildfireChart.update();
+    });
+
+const yearSelect = document.getElementById("year");
+
+years.forEach(year => {
+    const option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    yearSelect.appendChild(option);
+});
+
+function updateYear() {
+    const index = years.indexOf(Number(yearSelect.value));
+
+    document.getElementById("yearAcres").textContent =
+        Math.round(acres[index]).toLocaleString("en-US");
+
+    document.getElementById("yearCount").textContent =
+        counts[index];
+}
+
+yearSelect.value = "2020";
+yearSelect.addEventListener("change", updateYear);
+updateYear();
+
+new Chart(document.getElementById("correlationChart"), {
+    type: "bar",
+    data: {
+        labels: ["Wildfire Count", "Total Acres"],
+        datasets: [{
+            label: "Pearson Correlation",
+            data: [0.689, 0.563],
+            backgroundColor: [rust, green],
+            borderRadius: 5
+        }]
+    },
+    options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            x: {
+                min: -1,
+                max: 1,
+                title: {
+                    display: true,
+                    text: "Pearson correlation coefficient"
+                }
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById("caseChart"), {
+    type: "bar",
+    data: {
+        labels: [
+            "Oct 12–25, 2020",
+            "Oct 26–Nov 8, 2020"
+        ],
+        datasets: [{
+            label: "Average PM2.5",
+            data: [11.89, 21.39],
+            backgroundColor: [sand, rust],
+            borderRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: "PM2.5 (µg/m³)"
+                }
+            },
+            x: {
+                grid: { display: false }
+            }
+        }
+    }
+});
+</script>
+
+</body>
 </html>
